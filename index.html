@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجموعة OpenLouk لعلوم التكنولوجيا والأمن السيبراني</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght=400;700&display=swap');
+        :root {
+            --bg-color: #0a0f1d;
+            --card-bg: #111827;
+            --primary-color: #00d2ff;
+            --text-color: #ffffff;
+            --text-muted: #9ca3af;
+            --success-color: #4ade80;
+            --error-color: #f87171;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); overflow-x: hidden; scroll-behavior: smooth; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background-color: rgba(17, 24, 39, 0.8); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid rgba(0, 210, 255, 0.1); }
+        .logo { font-size: 24px; font-weight: bold; color: var(--primary-color); text-shadow: 0 0 10px rgba(0, 210, 255, 0.3); }
+        nav a { color: var(--text-color); text-decoration: none; margin-right: 20px; transition: 0.3s; }
+        nav a:hover { color: var(--primary-color); }
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; background: radial-gradient(circle at center, rgba(0, 210, 255, 0.05) 0%, transparent 70%); margin-top: 60px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; line-height: 1.3; }
+        .hero h1 span { color: var(--primary-color); text-shadow: 0 0 20px rgba(0, 210, 255, 0.4); }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin-bottom: 40px; }
+        .btn-telegram { display: inline-block; padding: 15px 35px; background-color: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 50px; font-size: 1.1rem; font-weight: bold; text-decoration: none; transition: all 0.4s ease; box-shadow: 0 0 15px rgba(0, 210, 255, 0.1); }
+        .btn-telegram:hover { background-color: var(--primary-color); color: var(--bg-color); box-shadow: 0 0 25px rgba(0, 210, 255, 0.5); transform: translateY(-3px); }
+        .features { padding: 80px 8% 40px 8%; text-align: center; }
+        .features h2 { font-size: 2rem; margin-bottom: 50px; position: relative; }
+        .features h2::after { content: ''; display: block; width: 60px; height: 3px; background-color: var(--primary-color); margin: 10px auto 0; border-radius: 2px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card { background-color: var(--card-bg); padding: 40px 30px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.05); transition: 0.3s; text-align: right; }
+        .card:hover { transform: translateY(-5px); border-color: rgba(0, 210, 255, 0.3); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); }
+        .card .icon { font-size: 2.5rem; margin-bottom: 20px; color: var(--primary-color); }
+        .card h3 { font-size: 1.4rem; margin-bottom: 15px; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        .kali-section { padding: 60px 8% 80px 8%; text-align: center; }
+        .kali-section h2 { font-size: 2rem; margin-bottom: 50px; position: relative; }
+        .kali-section h2::after { content: ''; display: block; width: 60px; height: 3px; background-color: var(--primary-color); margin: 10px auto 0; border-radius: 2px; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .tool-card { background-color: var(--card-bg); padding: 25px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.05); transition: 0.3s; text-align: right; display: flex; flex-direction: column; }
+        .tool-card:hover { transform: translateY(-5px); border-color: rgba(0, 210, 255, 0.3); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); }
+        .tool-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px dashed rgba(255, 255, 255, 0.1); padding-bottom: 10px; gap: 10px; }
+        .tool-name { font-size: 1.2rem; color: var(--primary-color); font-weight: bold; white-space: nowrap; }
+        .tool-badge { background-color: rgba(0, 210, 255, 0.1); color: var(--primary-color); font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; font-weight: bold; border: 1px solid rgba(0, 210, 255, 0.2); white-space: nowrap; }
+        .tool-desc { font-size: 0.95rem; color: var(--text-color); margin-bottom: 12px; line-height: 1.5; }
+        .tool-list-title { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; font-weight: bold; }
+        .tool-uses { margin-bottom: 15px; padding-right: 20px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+        .tool-idea { background-color: rgba(10, 15, 29, 0.6); padding: 12px; border-radius: 8px; font-size: 0.85rem; color: var(--success-color); border-right: 3px solid var(--success-color); margin-top: auto; line-height: 1.4; }
+        .comments-section { padding: 60px 8% 80px 8%; background-color: rgba(17, 24, 39, 0.4); border-top: 1px solid rgba(0, 210, 255, 0.05); }
+        .comments-section h2 { font-size: 2rem; text-align: center; margin-bottom: 40px; position: relative; }
+        .comments-section h2::after { content: ''; display: block; width: 60px; height: 3px; background-color: var(--primary-color); margin: 10px auto 0; border-radius: 2px; }
+        .comments-container { max-width: 700px; margin: 0 auto; }
+        .comment-form { background-color: var(--card-bg); padding: 30px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 40px; text-align: right; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 8px; font-weight: bold; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px 15px; background-color: var(--bg-color); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: var(--text-color); font-size: 1rem; transition: 0.3s; outline: none; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary-color); box-shadow: 0 0 10px rgba(0, 210, 255, 0.2); }
+        .btn-submit { background-color: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); padding: 12px 30px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-submit:hover { background-color: var(--primary-color); color: var(--bg-color); box-shadow: 0 0 15px rgba(0, 210, 255, 0.4); }
+        .comments-list { display: flex; flex-direction: column; gap: 25px; text-align: right; }
+        .comment-wrapper { display: flex; flex-direction: column; gap: 12px; }
+        .comment-item { background-color: var(--card-bg); padding: 20px; border-radius: 12px; border-right: 4px solid var(--primary-color); border-top: 1px solid rgba(255, 255, 255, 0.02); position: relative; animation: fadeIn 0.5s ease; }
+        .comment-meta { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.85rem; align-items: center; }
+        .comment-author { color: var(--primary-color); font-weight: bold; }
+        .comment-date { color: var(--text-muted); }
+        .comment-text { color: var(--text-color); font-size: 0.95rem; line-height: 1.5; margin-bottom: 10px; }
+        .comment-actions { display: flex; gap: 15px; font-size: 0.85rem; }
+        .btn-action-reply { color: var(--primary-color); cursor: pointer; background: none; border: none; font-weight: bold; }
+        .reply-form { display: none; margin-top: 10px; background: rgba(10, 15, 29, 0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(0, 210, 255, 0.1); }
+        .replies-list { margin-right: 35px; display: flex; flex-direction: column; gap: 10px; border-right: 2px dashed rgba(255, 255, 255, 0.05); padding-right: 15px; }
+        .reply-item { background-color: rgba(255, 255, 255, 0.02); padding: 15px; border-radius: 8px; border-right: 3px solid var(--success-color); position: relative; }
+        .reply-author { color: var(--success-color); font-weight: bold; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        footer { text-align: center; padding: 40px; color: var(--text-muted); border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">OpenLouk</div>
+        <nav>
+            <a href="#home">الرئيسية</a>
+            <a href="#about">أقسامنا</a>
+            <a href="#kali-tools">أدوات كالي</a>
+            <a href="#comments">آراء الأعضاء</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>مجتمع <span>OpenLouk</span> لعلوم التكنولوجيا والأمن السيبراني</h1>
+        <p>بيئة تعليمية تفاعلية تجمع المهتمين والمحترفين لتبادل الخبرات، وتطوير المهارات البرمجية والأمنية من الصفر وحتى الاحتراف بالطرق الأخلاقية.</p>
+        <a href="https://t.me/izruq" class="btn-telegram" target="_blank">الانضمام إلى قناة التلغرام</a>
+    </section>
+
+    <section class="features" id="about">
+        <h2>ماذا نقدم في مجتمعنا؟</h2>
+        <div class="grid">
+            <div class="card"><div class="icon">🔒</div><h3>الأمن السيبراني</h3><p>شروحات حية ومقالات تعليمية حول اختبار الاختراق الأخلاقي، وتحليل الثغرات، وحماية الأنظمة بالطرق المصرح بها والمشروعة.</p></div>
+            <div class="card"><div class="icon">💻</div><h3>تطوير الأنظمة والألعاب</h3><p>مشاركة الخبرات في البرمجة وتطوير المواقع والبيئات الرقمية، ومساعدة الأعضاء في حل مشاكل الأكواد حبة بحبة.</p></div>
+            <div class="card"><div class="icon">🤝</div><h3>توجيه وإشراف مستمر</h3><p>إشراف دائم من قادة ومسؤولي المجموعة لحفظ النظام داخل الشات، وتوجيه المبتدئين للمسار الصحيح بعيداً عن العشوائية.</p></div>
+        </div>
+    </section>
+
+    <section class="kali-section" id="kali-tools">
+        <h2>أشهر أدوات Kali Linux لـ اختبار الاختراق</h2>
+        <div class="tools-grid">
+            <div class="tool-card"><div class="tool-header"><span class="tool-name">1. Nmap</span><span class="tool-badge">Network Mapper</span></div><p class="tool-desc">أداة لفحص الشبكات والأجهزة المتصلة بها.</p><div class="tool-list-title">تستخدم لمعرفة:</div><ul class="tool-uses"><li>الأجهزة الموجودة بالشبكة</li><li>المنافذ المفتوحة والخدمات</li></ul><div class="tool-idea">💡 الفكرة: رادار يكشف الأجهزة داخل الشبكة.</div></div>
+            <div class="tool-card"><div class="tool-header"><span class="tool-name">2. Wireshark</span><span class="tool-badge">Traffic Analyzer</span></div><p class="tool-desc">أداة لتحليل حركة البيانات داخل الشبكة.</p><div class="tool-list-title">تستخدم في:</div><ul class="tool-uses"><li>مراقبة الترافيك والبروتوكولات</li></ul><div class="tool-idea">💡 الفكرة: كاميرا مراقبة لحركة الإنترنت.</div></div>
+            <div class="tool-card"><div class="tool-header"><span class="tool-name">3. Metasploit</span><span class="tool-badge">Exploitation Framework</span></div><p class="tool-desc">من أشهر وأقوى أدوات اختبار الاختراق عالمياً.</p><div class="tool-list-title">تستخدم في:</div><ul class="tool-uses"><li>اختبار أمان الأنظمة ودراسة الثغرات</li></ul><div class="tool-idea">💡 الفكرة: منصة كبيرة لاختبار قوة حماية الأنظمة.</div></div>
+            <div class="tool-card"><div class="tool-header"><span class="tool-name">4. Burp Suite</span><span class="tool-badge">Web Security Audit</span></div><p class="tool-desc">أداة لاختبار أمان مواقع الويب.</p><div class="tool-list-title">تساعد في:</div><ul class="tool-uses"><li>تحليل طلبات المواقع وفحص النماذج</li></ul><div class="tool-idea">💡 الفكرة: وسيط بينك وبين الموقع تحليل البيانات.</div></div>
+            <div class="tool-card"><div class="tool-header"><span class="tool-name">5. John the Ripper</span><span class="tool-badge">Password Cracker</span></div><p class="tool-desc">أداة لاختبار قوة كلمات المرور وتخمينها.</p><div class="tool-list-title">تستخدم في:</div><ul class="tool-uses"><li>فحص كلمات المرور الضعيفة والهاشات</li></ul><div class="tool-idea">💡 الفكرة: كاشف كلمات المرور السهلة.</div></div>
+            <div class="tool-card"><div class="tool-header"><span class="tool-name">6. Hydra</span><span class="tool-badge">Login Brute Forcer</span></div><p class="tool-desc">أداة لاختبار حماية تسجيل الدخول ضد التخمين.</p><div class="tool-list-title">تدعم بروتوكولات:</div><ul class="tool-uses"><li>SSH, FTP, HTTP, Telnet</li></ul><div class="tool-idea">💡 الفكرة: تختبر قوة نظام تسجيل الدخول لديك.</div></div>
+            <div class="tool-card"><div class="tool-header"><span class="tool-name">7. Aircrack-ng</span><span class="tool-badge">Wireless Security</span></div><p class="tool-desc">أداة لاختبار أمان شبكات Wi-Fi.</p><div class="tool-list-title">تستخدم في:</div><ul class="tool-uses"><li>تحليل الشبكات واختبار حماية WPA2</li></ul><div class="tool-idea">💡 الفكرة: تفحص هل شبكة الواي فاي مؤمنة جيداً.</div></div>
+            <div class="tool-card"><div class="tool-header"><span class="tool-name">8. SQLmap</span><span class="tool-badge">SQL Injection Tool</span></div><p class="tool-desc">أداة لفحص ثغرات حقن قواعد البيانات SQL Injection.</p><div class="tool-list-title">تساعد في:</div><ul class="tool-uses"><li>اكتشاف أخطاء الـ SQL تلقائياً وحمايتها</li></ul><div class="tool-idea">💡 الفكرة: تفحص ثغرات قواعد البيانات بالمواقع.</div></div>
+            <div class="tool-card"><div class="tool-header"><span class="tool-name">9. Nikto</span><span class="tool-badge">Web Server Scanner</span></div><p class="tool-desc">أداة لفحص خوادم الويب بحثاً عن إعدادات خاطئة.</p><div class="tool-list-title">تبحث عن:</div><ul class="tool-uses"><li>ملفات مكشوفة ونسخ برمجية قديمة</li></ul><div class="tool-idea">💡 الفكرة: قائمة فحص سريعة لأمان السيرفر.</div></div>
+            <div class="tool-card"><div class="tool-header"><span class="tool-name">10. Netcat</span><span class="tool-badge">Network Swiss Army Knife</span></div><p class="tool-desc">سكينة الجيش السويسري للشبكات - ربط وفحص منافذ.</p><div class="tool-list-title">تستخدم في:</div><ul class="tool-uses"><li>اختبار الاتصال وفتح الـ Ports</li></ul><div class="tool-idea">💡 الفكرة: وسيلة تواصل مباشرة وسريعة بين جهازين عبر الشبكة.</div></div>
+            <div class="tool-card"><div class="tool-header"><span class="tool-name">11. Wifite</span><span class="tool-badge">Automated Wireless Auditor</span></div><p class="tool-desc">أداة آلية قوية لاختبار أمان شبكات الـ Wi-Fi بالكامل.</p><div class="tool-list-title">تستخدم في:</div><ul class="tool-uses"><li>الهجوم التلقائي واكتشاف ثغرات WPS وكسر الـ Handshake</li></ul><div class="tool-idea">💡 الفكرة: مساعد هجومي مؤتمت يفحص حماية اللاسلكي ذاتياً.</div></div>
+        </div>
+    </section>
+
+    <section class="comments-section" id="comments">
+        <h2>آراء وتعليقات الأعضاء العامة</h2>
+        <div class="comments-container">
+            <form class="comment-form" id="commentForm">
+                <div class="form-group">
+                    <label for="authorName">الاسم المستعار أو اللقب:</label>
+                    <input type="text" id="authorName" placeholder="اكتب اسمك هنا..." required>
+                </div>
+                <div class="form-group">
+                    <label for="commentContent">اكتب تعليقك أو تجربتك داخل المجتمع:</label>
+                    <textarea id="commentContent" rows="4" placeholder="شاركنا برأيك في الشروحات والأدوات..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">نشر التعليق للعامة</button>
+            </form>
+            <div class="comments-list" id="commentsList"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © مجتمع OpenLouk | تم التصميم بأخلاقيات أمنية وجاهز للمستقبل</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyALWRifhkoPDg2UgagzCxhag0L8RIODJPo",
+            authDomain: "openlouk-bc0c1.firebaseapp.com",
+            projectId: "openlouk-bc0c1",
+            storageBucket: "openlouk-bc0c1.firebasestorage.app",
+            messagingSenderId: "360143757555",
+            appId: "1:360143757555:web:49dc89137c74467775d786",
+            measurementId: "G-V28WDK0N1V"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const commentsCollection = collection(db, "comments");
+        const repliesCollection = collection(db, "replies");
+
+        let allReplies = [];
+
+        onSnapshot(query(repliesCollection, orderBy("createdAt", "asc")), (replySnapshot) => {
+            allReplies = [];
+            replySnapshot.forEach(doc => { allReplies.push({ id: doc.id, ...doc.data() }); });
+        });
+
+        onSnapshot(query(commentsCollection, orderBy("createdAt", "desc")), (snapshot) => {
+            const commentsList = document.getElementById('commentsList');
+            commentsList.innerHTML = ""; 
+            snapshot.forEach((commentDoc) => {
+                const commentId = commentDoc.id;
+                const commentData = commentDoc.data();
+                let dateText = "الآن";
+                if(commentData.createdAt) { dateText = commentData.createdAt.toDate().toLocaleDateString('ar-EG', {hour: '2-digit', minute:'2-digit'}); }
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'comment-wrapper';
+                wrapper.innerHTML = `
+                    <div class="comment-item" id="comment-${commentId}">
+                        <div class="comment-meta">
+                            <span class="comment-author">${escapeHTML(commentData.name)}</span>
+                            <span class="comment-date">${dateText}</span>
+                        </div>
+                        <p class="comment-text">${escapeHTML(commentData.text)}</p>
+                        <div class="comment-actions">
+                            <button class="btn-action-reply" onclick="toggleReplyForm('${commentId}')">رد 💬</button>
+                        </div>
+                        <div class="reply-form" id="replyForm-${commentId}">
+                            <div class="form-group" style="margin-bottom: 10px;"><input type="text" id="replyName-${commentId}" placeholder="اسمك الحركي..." style="padding: 8px;" required></div>
+                            <div class="form-group" style="margin-bottom: 10px;"><textarea id="replyContent-${commentId}" rows="2" placeholder="اكتب ردك هنا..." style="padding: 8px;" required></textarea></div>
+                            <button type="button" class="btn-submit" style="padding: 6px 15px; font-size:0.85rem;" onclick="submitReply('${commentId}')">إرسال الرد</button>
+                        </div>
+                    </div>
+                    <div class="replies-list" id="repliesList-${commentId}"></div>
+                `;
+                commentsList.appendChild(wrapper);
+
+                const repliesContainer = document.getElementById(`repliesList-${commentId}`);
+                const currentCommentReplies = allReplies.filter(r => r.parentCommentId === commentId);
+                currentCommentReplies.forEach(reply => {
+                    let replyDate = "الآن";
+                    if(reply.createdAt) { replyDate = reply.createdAt.toDate().toLocaleDateString('ar-EG', {hour: '2-digit', minute:'2-digit'}); }
+                    const replyItem = document.createElement('div');
+                    replyItem.className = 'reply-item';
+                    replyItem.innerHTML = `
+                        <div class="comment-meta"><span class="reply-author">${escapeHTML(reply.name)}</span><span class="comment-date">${replyDate}</span></div>
+                        <p class="comment-text">${escapeHTML(reply.text)}</p>
+                    `;
+                    repliesContainer.appendChild(replyItem);
+                });
+            });
+        });
+
+        document.getElementById('commentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('authorName');
+            const contentInput = document.getElementById('commentContent');
+            if(nameInput.value.trim() === '' || contentInput.value.trim() === '') return;
+            try {
+                await addDoc(commentsCollection, { name: nameInput.value.trim(), text: contentInput.value.trim(), createdAt: serverTimestamp() });
+                nameInput.value = ''; contentInput.value = '';
+            } catch (err) { console.error(err); }
+        });
+
+        window.toggleReplyForm = function(commentId) {
+            const form = document.getElementById(`replyForm-${commentId}`);
+            form.style.display = (form.style.display === 'block') ? 'none' : 'block';
+        }
+
+        window.submitReply = async function(commentId) {
+            const nameInput = document.getElementById(`replyName-${commentId}`);
+            const contentInput = document.getElementById(`replyContent-${commentId}`);
+            if(nameInput.value.trim() === '' || contentInput.value.trim() === '') return;
+            try {
+                await addDoc(repliesCollection, { parentCommentId: commentId, name: nameInput.value.trim(), text: contentInput.value.trim(), createdAt: serverTimestamp() });
+                nameInput.value = ''; contentInput.value = '';
+                document.getElementById(`replyForm-${commentId}`).style.display = 'none';
+            } catch(err) { console.error(err); }
+        }
+
+        function escapeHTML(str) { return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)); }
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => { if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'U')) e.preventDefault(); });
+    </script>
+</body>
+</html>
